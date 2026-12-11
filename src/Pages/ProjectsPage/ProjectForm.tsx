@@ -1,6 +1,6 @@
 
 import { Formik, Form, Field, ErrorMessage, type FormikHelpers } from "formik";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   FolderPlus,
@@ -17,7 +17,7 @@ import UseProjects from "./../../Hooks/UseProjects";
 function ProjectForm() {
 
   const { addProject } = UseProjects();
-
+const navigate = useNavigate()
 
   const initialValues: Omit<ProjectInterface, "id" | "createdAt"> = {
     title: "",
@@ -35,9 +35,10 @@ function ProjectForm() {
       Omit<ProjectInterface, "id" | "createdAt">
     >
   ) => {
-    
+   
     addProject(values);
     resetForm();
+     navigate('/projects')
   };
 
   const inputClass =
